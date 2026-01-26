@@ -1,25 +1,25 @@
-import { feedsReducer } from './slices/slice-feed';
+import { feedsReducer } from './slices/slice-feed/slice-feed';
 import { configureStore } from '@reduxjs/toolkit';
-
+import { combineReducers } from '@reduxjs/toolkit';
 import {
   TypedUseSelectorHook,
   useDispatch as dispatchHook,
   useSelector as selectorHook
 } from 'react-redux';
-import { ingredientsReducer } from './slices/slice-Ingridients';
-import { constructorReducer } from './slices/slice-constructor';
-import { authReducer } from './slices/slice-auth';
-import { profileOrdersReducer } from './slices/slice-profile-orders';
-import { orderReducer } from './slices/slice-order';
+import { ingredientsReducer } from './slices/slice-ingridients/slice-Ingridients';
+import { constructorReducer } from './slices/slice-constructor/slice-constructor';
+import { authReducer } from './slices/slice-auth/slice-auth';
+import { profileOrdersReducer } from './slices/slice-profile-orders/slice-profile-orders';
+import { orderReducer } from './slices/slice-order/slice-order';
 
-const rootReducer = {
+export const rootReducer = combineReducers({
   ingredients: ingredientsReducer,
   feeds: feedsReducer,
   burgerConstructor: constructorReducer,
   auth: authReducer,
   profileOrders: profileOrdersReducer,
   order: orderReducer
-};
+});
 
 const store = configureStore({
   reducer: rootReducer,
